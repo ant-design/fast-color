@@ -457,6 +457,13 @@ export class FastColor {
   private _sc(rgb: string, value: number, max?: number) {
     const clone = this.clone();
     clone[rgb] = limitRange(value, max);
+    if (rgb !== 'a') {
+      clone._h = undefined;
+      clone._hsl_s = undefined;
+      clone._hsv_s = undefined;
+      clone._l = undefined;
+      clone._v = undefined;
+    }
     return clone;
   }
 
