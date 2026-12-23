@@ -24,7 +24,7 @@ function splitColorStr(str: string, parseNum: ParseNumber): number[] {
       .replace(/^[^(]*\((.*)/, '$1')
       // Remove str after `)`
       .replace(/\).*/, '')
-      .match(/[+-]?\d*\.?\d+%?/g) || [];
+      .match(/[+-]?\d*\.?\d+(?:[eE][+-]?\d+)?%?/g) || [];
   const numList = match.map((item) => parseFloat(item));
 
   for (let i = 0; i < 3; i += 1) {

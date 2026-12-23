@@ -1,6 +1,17 @@
 import { FastColor } from '../src';
 
 describe('index', () => {
+  it('keeps exponential notation within the same channel', () => {
+    const source = new FastColor({ h: 1e-7, s: 1, l: 0.5, a: 0.25 });
+    expect(new FastColor(source.toHslString()).toRgb()).toEqual(source.toRgb());
+    expect(new FastColor('rgb(-1e1 2E+1 30 / 5e-1)').toRgb()).toEqual({
+      r: 0,
+      g: 20,
+      b: 30,
+      a: 0.5,
+    });
+  });
+
   it.each([
     ['hsl(-120, 100%, 50%)', '#0000ff'],
     ['hsl(-60deg 100% 50%)', '#ff00ff'],
