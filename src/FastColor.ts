@@ -43,8 +43,12 @@ function splitColorStr(str: string, parseNum: ParseNumber): number[] {
   return numList;
 }
 
-const parseHSVorHSL: ParseNumber = (num, _, index) =>
-  index === 0 ? num : limitRange(num / 100, 1);
+const parseHSVorHSL: ParseNumber = (num, _, index) => {
+  if (index === 0) {
+    return Number.isFinite(num) ? num : 0;
+  }
+  return limitRange(num / 100, 1);
+};
 
 /** round and limit number to integer between 0-255 */
 function limitRange(value: number, max?: number) {

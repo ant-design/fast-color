@@ -1,6 +1,19 @@
 import { FastColor } from '../src';
 
 describe('index', () => {
+  it.each(['hsl', 'hsv', 'hsb'])(
+    'falls back to zero for an overflowing %s hue',
+    (format) => {
+      for (const hue of ['1e309', '-1e309']) {
+        const value = new FastColor(`${format}(${hue} 100% 50%)`);
+        const expected = new FastColor(`${format}(0 100% 50%)`);
+        expect(value.getHue()).toBe(0);
+        expect(value.toRgb()).toEqual(expected.toRgb());
+        expect(value.toHslString()).toBe(expected.toHslString());
+      }
+    },
+  );
+
   it('keeps exponential notation within the same channel', () => {
     const source = new FastColor({ h: 1e-7, s: 1, l: 0.5, a: 0.25 });
     expect(new FastColor(source.toHslString()).toRgb()).toEqual(source.toRgb());
