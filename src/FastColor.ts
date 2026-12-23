@@ -24,7 +24,7 @@ function splitColorStr(str: string, parseNum: ParseNumber): number[] {
       .replace(/^[^(]*\((.*)/, '$1')
       // Remove str after `)`
       .replace(/\).*/, '')
-      .match(/\d*\.?\d+%?/g) || [];
+      .match(/[+-]?\d*\.?\d+%?/g) || [];
   const numList = match.map((item) => parseFloat(item));
 
   for (let i = 0; i < 3; i += 1) {
@@ -33,7 +33,8 @@ function splitColorStr(str: string, parseNum: ParseNumber): number[] {
 
   // For alpha. 50% should be 0.5
   if (match[3]) {
-    numList[3] = match[3].includes('%') ? numList[3] / 100 : numList[3];
+    const alpha = match[3].includes('%') ? numList[3] / 100 : numList[3];
+    numList[3] = limitRange(alpha, 1);
   } else {
     // By default, alpha is 1
     numList[3] = 1;
@@ -43,7 +44,7 @@ function splitColorStr(str: string, parseNum: ParseNumber): number[] {
 }
 
 const parseHSVorHSL: ParseNumber = (num, _, index) =>
-  index === 0 ? num : num / 100;
+  index === 0 ? num : limitRange(num / 100, 1);
 
 /** round and limit number to integer between 0-255 */
 function limitRange(value: number, max?: number) {
@@ -629,7 +630,7 @@ export class FastColor {
   private fromRgbString(trimStr: string) {
     const cells = splitColorStr(trimStr, (num, txt) =>
       // Convert percentage to number. e.g. 50% -> 128
-      txt.includes('%') ? round((num / 100) * 255) : num,
+      limitRange(txt.includes('%') ? round((num / 100) * 255) : num),
     );
 
     this.r = cells[0];
