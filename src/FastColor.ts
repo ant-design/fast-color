@@ -349,6 +349,10 @@ export class FastColor {
     const bg = this._c(background);
     const alpha = this.a + bg.a * (1 - this.a);
 
+    if (alpha === 0) {
+      return this._c({ r: 0, g: 0, b: 0, a: 0 });
+    }
+
     const calc = (key: string) => {
       return round(
         (this[key] * this.a + bg[key] * bg.a * (1 - this.a)) / alpha,
