@@ -389,11 +389,11 @@ export class FastColor {
   // ======================= Format =======================
   toHexString(): string {
     let hex = '#';
-    const rHex = round(this.r || 0).toString(16);
+    const rHex = round(limitRange(this.r || 0)).toString(16);
     hex += rHex.length === 2 ? rHex : '0' + rHex;
-    const gHex = round(this.g || 0).toString(16);
+    const gHex = round(limitRange(this.g || 0)).toString(16);
     hex += gHex.length === 2 ? gHex : '0' + gHex;
-    const bHex = round(this.b || 0).toString(16);
+    const bHex = round(limitRange(this.b || 0)).toString(16);
     hex += bHex.length === 2 ? bHex : '0' + bHex;
     if (typeof this.a === 'number' && this.a >= 0 && this.a < 1) {
       const aHex = round(this.a * 255).toString(16);
