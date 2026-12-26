@@ -115,18 +115,15 @@ export class FastColor {
       // Do nothing since already initialized
     } else if (typeof input === 'string') {
       const trimStr = input.trim();
-
-      function matchPrefix(prefix: string) {
-        return trimStr.startsWith(prefix);
-      }
+      const prefix = trimStr.slice(0, 3).toLowerCase();
 
       if (/^#?[A-F\d]{3,8}$/i.test(trimStr)) {
         this.fromHexString(trimStr);
-      } else if (matchPrefix('rgb')) {
+      } else if (prefix === 'rgb') {
         this.fromRgbString(trimStr);
-      } else if (matchPrefix('hsl')) {
+      } else if (prefix === 'hsl') {
         this.fromHslString(trimStr);
-      } else if (matchPrefix('hsv') || matchPrefix('hsb')) {
+      } else if (prefix === 'hsv' || prefix === 'hsb') {
         this.fromHsvString(trimStr);
       } else {
         // From preset color
