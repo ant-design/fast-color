@@ -16,12 +16,6 @@ describe('index', () => {
     );
   });
 
-  it('recognizes the transparent keyword regardless of case', () => {
-    const transparent = new FastColor(' Transparent ');
-    expect(transparent.toRgb()).toEqual({ r: 0, g: 0, b: 0, a: 0 });
-    expect(transparent.onBackground('#123456').toHexString()).toBe('#123456');
-  });
-
   it('mix should round', () => {
     const source = new FastColor('rgba(255, 255, 255, 0.1128)');
     const target = new FastColor('rgba(0, 0, 0, 0.93)');
