@@ -114,7 +114,7 @@ export class FastColor {
     if (!input) {
       // Do nothing since already initialized
     } else if (typeof input === 'string') {
-      const trimStr = input.trim();
+      const trimStr = input.trim().toLowerCase();
 
       function matchPrefix(prefix: string) {
         return trimStr.startsWith(prefix);
@@ -128,9 +128,11 @@ export class FastColor {
         this.fromHslString(trimStr);
       } else if (matchPrefix('hsv') || matchPrefix('hsb')) {
         this.fromHsvString(trimStr);
+      } else if (trimStr === 'transparent') {
+        this.a = 0;
       } else {
         // From preset color
-        const presetColor = presetColors[trimStr.toLowerCase()];
+        const presetColor = presetColors[trimStr];
         if (presetColor) {
           this.fromHexString(
             // Convert 36 hex to 16 hex
