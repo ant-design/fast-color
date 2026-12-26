@@ -217,6 +217,22 @@ describe('@ctrl/tinycolor compatibility', () => {
     ).toBe(true);
   });
 
+  it('can composite transparent keywords and reuse the result', () => {
+    const clear = new FastColor(' Transparent ').onBackground('transparent');
+
+    expect(clear.toRgb()).toEqual({ r: 0, g: 0, b: 0, a: 0 });
+    expect(clear.toRgbString()).toBe('rgba(0,0,0,0)');
+    expect(clear.onBackground('#123456').toHexString()).toBe('#123456');
+  });
+
+  it('can composite two transparent colors and reuse the result', () => {
+    const clear = new FastColor('#ff000000').onBackground('#00ff0000');
+
+    expect(clear.toRgb()).toEqual({ r: 0, g: 0, b: 0, a: 0 });
+    expect(clear.toRgbString()).toBe('rgba(0,0,0,0)');
+    expect(clear.onBackground('#123456').toRgbString()).toBe('rgb(18,52,86)');
+  });
+
   it('onBackground', () => {
     expect(
       new FastColor('#ffffff')

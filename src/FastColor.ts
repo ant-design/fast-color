@@ -130,7 +130,12 @@ export class FastColor {
         this.fromHsvString(trimStr);
       } else {
         // From preset color
-        const presetColor = presetColors[trimStr.toLowerCase()];
+        const name = trimStr.toLowerCase();
+        if (name === 'transparent') {
+          this.a = 0;
+          return;
+        }
+        const presetColor = presetColors[name];
         if (presetColor) {
           this.fromHexString(
             // Convert 36 hex to 16 hex
@@ -348,6 +353,10 @@ export class FastColor {
   onBackground(background: ColorInput) {
     const bg = this._c(background);
     const alpha = this.a + bg.a * (1 - this.a);
+
+    if (alpha === 0) {
+      return this._c({ r: 0, g: 0, b: 0, a: 0 });
+    }
 
     const calc = (key: string) => {
       return round(
