@@ -130,7 +130,12 @@ export class FastColor {
         this.fromHsvString(trimStr);
       } else {
         // From preset color
-        const presetColor = presetColors[trimStr.toLowerCase()];
+        const name = trimStr.toLowerCase();
+        if (name === 'transparent') {
+          this.a = 0;
+          return;
+        }
+        const presetColor = presetColors[name];
         if (presetColor) {
           this.fromHexString(
             // Convert 36 hex to 16 hex
