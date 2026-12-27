@@ -82,6 +82,28 @@ describe('hsl', () => {
 		expect(c.lighten(0).toHexString()).toBe(c.toHexString());
 	});
 
+	it('adjusts lightness using the current RGB channels after a lightness read', () => {
+		const black = new FastColor('#000');
+		expect(black.getLightness()).toBe(0);
+		expect(black.setR(255).lighten(10).toRgbString()).toBe('rgb(255,51,51)');
+		expect(black.setG(255).darken(10).toRgbString()).toBe('rgb(0,204,0)');
+
+		const white = new FastColor('#fff');
+		expect(white.getLightness()).toBe(1);
+		expect(white.setB(0).darken(10).toRgbString()).toBe('rgb(204,204,0)');
+	});
+
+	it('preserves saturation for fractional RGB channels close to black and white', () => {
+		const c = new FastColor({ r: 1e-15, g: 0, b: 0 });
+		expect(c.getHSLSaturation()).toBe(1);
+		expect(c.lighten(10).toRgbString()).toBe('rgb(51,0,0)');
+
+		const nearWhite = 254.99999999999997;
+		const pale = new FastColor({ r: 255, g: nearWhite, b: nearWhite });
+		expect(pale.getHSLSaturation()).toBe(1);
+		expect(pale.darken(10).toRgbString()).toBe('rgb(255,204,204)');
+	});
+
 	it('darken and lighten adjust lightness bounds', () => {
 		const c = new FastColor('hsl(200, 50%, 50%)');
 		const darker = c.darken(20);
