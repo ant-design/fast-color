@@ -250,13 +250,15 @@ export class FastColor {
 
   getHSLSaturation(): number {
     if (typeof this._hsl_s === 'undefined') {
-      const delta = this.getMax() - this.getMin();
-      if (delta === 0) {
-        this._hsl_s = 0;
-      } else {
-        const l = this.getLightness();
-        this._hsl_s = (delta/255) / (1 - Math.abs(2 * l - 1));
-      }
+      const max = this.getMax();
+      const min = this.getMin();
+      const sum = max + min;
+
+      // Derive both HSL components from the same RGB values. Using channel
+      // distances avoids losing precision near black and white.
+      this._l = sum / 510;
+      const maxChroma = sum <= 255 ? sum : 255 - max + (255 - min);
+      this._hsl_s = max === min ? 0 : (max - min) / maxChroma;
     }
     return this._hsl_s;
   }
@@ -291,7 +293,7 @@ export class FastColor {
 
   darken(amount = 10) {
     const h = this.getHue();
-    const s = this.getSaturation();
+    const s = this.getHSLSaturation();
     let l = this.getLightness() - amount / 100;
     if (l < 0) {
       l = 0;
@@ -301,7 +303,7 @@ export class FastColor {
 
   lighten(amount = 10) {
     const h = this.getHue();
-    const s = this.getSaturation();
+    const s = this.getHSLSaturation();
     let l = this.getLightness() + amount / 100;
     if (l > 1) {
       l = 1;
