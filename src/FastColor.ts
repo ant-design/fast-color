@@ -323,7 +323,7 @@ export class FastColor {
       r: round(calc('r')),
       g: round(calc('g')),
       b: round(calc('b')),
-      a: round(calc('a') * 100) / 100,
+      a: amount === 0 ? this.a : amount === 100 ? color.a : round(calc('a') * 100) / 100,
     };
 
     return this._c(rgba);
