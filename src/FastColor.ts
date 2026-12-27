@@ -314,7 +314,10 @@ export class FastColor {
    * 0 means no mixing (return current color).
    */
   mix(input: ColorInput, amount = 50) {
+    if (amount === 0) return this.clone();
+
     const color = this._c(input);
+    if (amount === 100) return color;
 
     const p = amount / 100;
     const calc = (key: string) => (color[key] - this[key]) * p + this[key];
