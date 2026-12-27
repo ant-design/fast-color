@@ -75,6 +75,13 @@ describe('hsl', () => {
 		expect(parsed.toHslString()).toBe('hsla(120,25%,33%,0.7)');
 	});
 
+	it('preserves HSL saturation when adjusting lightness', () => {
+		const c = new FastColor('hsla(0, 50%, 50%, 0.5)');
+		expect(c.darken(10).toHslString()).toBe('hsla(0,50%,40%,0.5)');
+		expect(c.lighten(10).toHslString()).toBe('hsla(0,50%,60%,0.5)');
+		expect(c.lighten(0).toHexString()).toBe(c.toHexString());
+	});
+
 	it('darken and lighten adjust lightness bounds', () => {
 		const c = new FastColor('hsl(200, 50%, 50%)');
 		const darker = c.darken(20);

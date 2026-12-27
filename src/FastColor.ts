@@ -291,7 +291,7 @@ export class FastColor {
 
   darken(amount = 10) {
     const h = this.getHue();
-    const s = this.getSaturation();
+    const s = this.getHSLSaturation();
     let l = this.getLightness() - amount / 100;
     if (l < 0) {
       l = 0;
@@ -301,7 +301,7 @@ export class FastColor {
 
   lighten(amount = 10) {
     const h = this.getHue();
-    const s = this.getSaturation();
+    const s = this.getHSLSaturation();
     let l = this.getLightness() + amount / 100;
     if (l > 1) {
       l = 1;
